@@ -1,0 +1,9 @@
+.env
+*.key
+gemini_api_key.txt
+__pycache__/
+.buildozer/
+bin/
+build*.log
+*.before_key_save
+*.gemini_working_backup
