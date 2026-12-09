@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          
 
       - uses: actions/setup-python@v5
         with:
@@ -30,7 +30,7 @@ jobs:
       
         
 
-      - name: Install Android build tools
+      
         run: |
           SDK="$HOME/.buildozer/android/platform/android-sdk"
           SDKMANAGER="$(find "$SDK" -type f -name sdkmanager -print -quit)"
