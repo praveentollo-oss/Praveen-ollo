@@ -27,8 +27,7 @@ jobs:
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install buildozer cython==0.29.36
 
-      - name: Initialize Android SDK
-        continue-on-error: true
+      
         run: buildozer android debug
 
       - name: Install Android build tools
