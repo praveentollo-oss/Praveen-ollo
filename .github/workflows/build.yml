@@ -28,7 +28,7 @@ jobs:
           python -m pip install buildozer cython==0.29.36
 
       
-        run: buildozer android debug
+        
 
       - name: Install Android build tools
         run: |
