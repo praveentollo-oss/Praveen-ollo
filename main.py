@@ -1,5 +1,7 @@
 import json
 import os
+import ssl
+import certifi
 import threading
 import urllib.parse
 import urllib.request
@@ -130,7 +132,7 @@ class Root(BoxLayout):
                     'generationConfig': {'temperature': 0.7, 'maxOutputTokens': 700}
                 }
                 request = urllib.request.Request(url, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', 'Connection': 'close'}, method='POST')
-                with urllib.request.urlopen(request, timeout=45) as response:
+                with urllib.request.urlopen(request, timeout=45, context=ssl.create_default_context(cafile=certifi.where())) as response:
                     data = json.loads(response.read().decode())
                 answer = data['candidates'][0]['content']['parts'][0]['text']
             except Exception as exc:
